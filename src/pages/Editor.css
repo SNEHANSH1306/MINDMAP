@@ -1,0 +1,204 @@
+/* ── Full page layout ── */
+.editor-page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+/* ── Toolbar ── */
+.editor-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px;
+  height: 56px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.toolbar-back {
+  width: 34px; height: 34px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: var(--muted);
+  transition: all 0.15s;
+}
+
+.toolbar-back:hover { background: var(--border); color: var(--text); }
+
+.toolbar-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 160px;
+}
+
+.toolbar-btns {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  flex-wrap: wrap;
+}
+
+/* Generic toolbar button */
+.toolbar-btn {
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  transition: all 0.15s;
+}
+
+.toolbar-btn:hover { color: var(--text); background: var(--border); }
+
+/* Active state when connect mode is on */
+.toolbar-btn.active {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(108,71,255,0.1);
+}
+
+.toolbar-stat {
+  font-size: 12px;
+  color: var(--muted);
+  padding: 0 4px;
+}
+
+.toolbar-icon-btn {
+  width: 34px; height: 34px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+}
+
+.toolbar-icon-btn:hover { background: var(--border); }
+
+/* Save button */
+.toolbar-save {
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.15s;
+}
+
+.toolbar-save:hover  { background: #5835e8; }
+.toolbar-save.saved  { background: #16a34a; }
+
+/* ── Connect hint bar ── */
+.connect-hint {
+  background: var(--surface);
+  border-bottom: 1px solid var(--accent);
+  padding: 8px 16px;
+  font-size: 13px;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.connect-hint button {
+  font-size: 16px;
+  color: var(--muted);
+  transition: color 0.15s;
+}
+
+.connect-hint button:hover { color: var(--text); }
+
+/* ── Canvas ── */
+.editor-canvas {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  cursor: default;
+  user-select: none;  /* prevent text selection while dragging */
+}
+
+.connect-cursor { cursor: crosshair; }
+
+/* Dot grid */
+.canvas-grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, var(--border) 1px, transparent 1px);
+  background-size: 28px 28px;
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+/* SVG edges layer — fills canvas, BELOW nodes */
+.edges-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;   /* edges sit below everything */
+}
+
+/* Each node wrapper sits above the SVG edges */
+.node-wrapper {
+  position: absolute;
+  z-index: 2;   /* above edges, below action menus */
+}
+
+/* Empty canvas hint */
+.canvas-empty {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--muted);
+  font-size: 15px;
+  pointer-events: none;
+  opacity: 0.5;
+  text-align: center;
+}
+
+/* ── Status bar ── */
+.editor-status {
+  height: 30px;
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.status-saved {
+  color: var(--success);
+  font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+  .editor-toolbar { height: auto; padding: 8px 12px; gap: 6px; }
+  .toolbar-title  { max-width: 100px; }
+  .editor-status  { display: none; }
+}

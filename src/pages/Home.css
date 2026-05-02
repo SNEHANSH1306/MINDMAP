@@ -1,0 +1,211 @@
+.home-page {
+  min-height: 100vh;
+  background: var(--bg);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Decorative blobs */
+.home-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.home-orb1 {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(108,71,255,0.12), transparent 70%);
+  top: -150px; left: -150px;
+}
+
+.home-orb2 {
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(255,107,157,0.10), transparent 70%);
+  bottom: -80px; right: -80px;
+}
+
+/* Center everything */
+.home-main {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 70px 20px 60px;
+  gap: 26px;
+}
+
+/* ── Hero ── */
+.home-hero {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.home-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 99px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+}
+
+.home-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(38px, 8vw, 68px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+/* Purple-to-pink text gradient */
+.home-gradient {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.home-sub {
+  font-size: 16px;
+  color: var(--muted);
+  line-height: 1.6;
+  max-width: 400px;
+}
+
+/* ── Form ── */
+.home-form {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  max-width: 460px;
+}
+
+.home-input {
+  flex: 1;
+  height: 48px;
+  padding: 0 16px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.home-input::placeholder { color: var(--muted); }
+
+.home-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(108,71,255,0.15);
+}
+
+.home-btn {
+  height: 48px;
+  padding: 0 22px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+
+.home-btn:hover:not(:disabled) {
+  background: #5835e8;
+  transform: translateY(-1px);
+}
+
+.home-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.home-quick {
+  font-size: 14px;
+  color: var(--muted);
+  transition: color 0.15s;
+  margin-top: -8px;
+}
+
+.home-quick:hover { color: var(--text); }
+
+/* ── Quote card ── */
+.quote-card {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px 24px;
+  min-height: 80px;
+}
+
+.quote-loading {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.quote-text {
+  font-size: 15px;
+  color: var(--text);
+  line-height: 1.6;
+  font-style: italic;
+  margin-bottom: 6px;
+}
+
+.quote-author {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.quote-refresh {
+  position: absolute;
+  top: 14px; right: 14px;
+  width: 28px; height: 28px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  font-size: 16px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+}
+
+.quote-refresh:hover {
+  color: var(--text);
+  background: var(--border);
+}
+
+/* ── Tags ── */
+.home-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.home-tag {
+  padding: 5px 12px;
+  border-radius: 99px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Responsive */
+@media (max-width: 560px) {
+  .home-form { flex-direction: column; }
+  .home-btn  { height: 44px; }
+}
